@@ -44,9 +44,11 @@ function Grid() {
             //total: 1000, // Optional: total number of rows
             loadData: async (skip, limit, order, filter) => {
               const page = Math.floor(skip / limit) + 1;
-              const author_filter = filter?.author_name?.[0].value
-                ? `&author=${filter?.author_name?.[0].value.values().next().value}`
-                : "";
+              const authname = filter?.author_name?.value;
+              const author_filter =
+                !!authname && authname.size
+                  ? `&author=${[...authname].join(",")}`
+                  : "";
               const url = `https://openlibrary.org/search.json?page=${page}&limit=${limit}${author_filter}&q=the call of cthulhu`;
 
               const response = await fetch(url);
